@@ -14,6 +14,7 @@
 #include "esp_vfs.h"
 #include "esp_http_server.h"
 #include "cJSON.h"
+#include "app_driver.h"
 
 static const char *REST_TAG = "esp-rest";
 #define REST_CHECK(a, str, goto_tag, ...)                                              \
@@ -120,7 +121,7 @@ static esp_err_t light_brightness_post_handler(httpd_req_t *req)
     }
     while (cur_len < total_len) {
         received = httpd_req_recv(req, buf + cur_len, total_len);
-        if (received <= 0) {
+        if (received <= 0) { 
             /* Respond with 500 Internal Server Error */
             httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Failed to post control value");
             return ESP_FAIL;
@@ -136,7 +137,7 @@ static esp_err_t light_brightness_post_handler(httpd_req_t *req)
     ESP_LOGI(REST_TAG, "Light control: red = %d, green = %d, blue = %d", red, green, blue);
     cJSON_Delete(root);
 
-    //TODO add led contol
+    app_light_set_rgb_values(red, green, blue);
     
     httpd_resp_sendstr(req, "Post control value successfully");
     return ESP_OK;

@@ -20,6 +20,7 @@
 
 #include "lwip/err.h"
 #include "lwip/sys.h"
+#include "app_driver.h"
 
 /* The examples use WiFi configuration that you can set via project configuration menu.
 
@@ -149,6 +150,7 @@ void app_main(void)
     ESP_ERROR_CHECK(ret);
 
     ESP_LOGI(TAG, "ESP_WIFI_MODE_AP");
+    app_driver_init();
     wifi_init_softap();
     ESP_ERROR_CHECK(init_fs());
     ESP_ERROR_CHECK(start_rest_server(CONFIG_EXAMPLE_WEB_MOUNT_POINT));
